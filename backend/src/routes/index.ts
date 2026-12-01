@@ -8,11 +8,13 @@ import ticketCategoryRoutes from "./ticket-category.route";
 import orderRoute from "./order.route";
 import logRoute from "./log.route";
 import userRoute from "./user.route";
+import guardRoute from "./guard.route";
 
 const router = Router();
 
 router.use("/auth", authRoute);
 router.use("/admin", adminRoute);
+router.use("/guard", guardRoute);
 router.use("/artists", artistRoute);
 router.use("/events", eventRoute);
 router.use("/tickets", ticketRoute);

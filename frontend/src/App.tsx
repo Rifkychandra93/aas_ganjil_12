@@ -1,8 +1,10 @@
 import { Routes, Route } from 'react-router-dom'
+import Landing from './pages/landing/Landing'
 import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
 import PembeliLayout from './layouts/PembeliLayout'
 import AdminLayout from './layouts/AdminLayout'
+import PenjagaLayout from './layouts/PenjagaLayout'
 import PembeliDashboard from './pages/pembeli/Dashboard'
 import TicketDetail from './pages/pembeli/TicketDetail'
 import Checkout from './pages/pembeli/Checkout'
@@ -17,12 +19,14 @@ import SuperadminArtist from './pages/superadmin/Artist'
 import SuperadminTicket from './pages/superadmin/Ticket'
 import SuperadminLogs from './pages/superadmin/Logs'
 import SuperadminUsers from './pages/superadmin/Users'
+import PenjagaDashboard from './pages/penjaga/Dashboard'
 import Scanner from './pages/penjaga/Scanner'
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Login />} />
+      <Route path="/" element={<Landing />} />
+      <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       
       <Route element={<PembeliLayout />}>
@@ -48,9 +52,12 @@ function App() {
         <Route path="/superadmin/users" element={<SuperadminUsers />} />
       </Route>
 
+      <Route element={<PenjagaLayout />}>
+        <Route path="/penjaga" element={<PenjagaDashboard />} />
+        <Route path="/penjaga/scanner" element={<Scanner embedded />} />
+      </Route>
+
       <Route path="/scanner" element={<Scanner />} />
-      <Route path="/penjaga" element={<Scanner />} />
-      <Route path="/penjaga/scanner" element={<Scanner />} />
     </Routes>
   )
 }

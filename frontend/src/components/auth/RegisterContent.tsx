@@ -16,7 +16,7 @@ export default function RegisterContent() {
     setLoading(true)
     try {
       await api.post('/auth/register', { name, email, password })
-      navigate('/')
+      navigate('/login')
     } catch (err: any) {
       setError(err.response?.data?.message || 'Registrasi gagal. Coba lagi.')
     } finally {
@@ -102,7 +102,7 @@ export default function RegisterContent() {
 
           <p className="text-center text-gray-600 mt-8">
             Sudah punya akun?{' '}
-            <Link to="/" className="text-[#7956DF] font-bold hover:underline">
+            <Link to="/login" className="text-[#7956DF] font-bold hover:underline">
               Masuk di sini
             </Link>
           </p>

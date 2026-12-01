@@ -215,7 +215,7 @@ export default function DashboardContent() {
     <div className="space-y-8 animate-fade-in">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-gray-900 tracking-tight">Dashboard Ringkasan & Grafik Garis</h1>
+          <h1 className="text-2xl font-black text-gray-900 tracking-tight">Dashboard Ringkasan</h1>
           <p className="text-sm text-gray-500 mt-0.5">Analisis data realtime penjualan tiket mingguan dan operasional platform</p>
         </div>
         <div className="flex items-center gap-3">

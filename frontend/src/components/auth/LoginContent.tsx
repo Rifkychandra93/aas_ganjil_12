@@ -30,7 +30,7 @@ export default function LoginContent() {
       } else if (user?.role === 'ADMIN') {
         navigate('/admin')
       } else if (user?.role === 'GUARD') {
-        navigate('/scanner')
+        navigate('/penjaga')
       } else {
         navigate('/dashboard')
       }

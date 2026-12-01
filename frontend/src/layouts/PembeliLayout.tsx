@@ -375,7 +375,7 @@ export default function PembeliLayout() {
             <div>
               <h4 className="font-bold text-sm text-gray-900 mb-4">Akun</h4>
               <ul className="space-y-2.5 text-xs sm:text-sm text-gray-500">
-                <li><Link to="/" className="hover:text-[#7C3AED] transition-colors">Masuk</Link></li>
+                <li><Link to="/login" className="hover:text-[#7C3AED] transition-colors">Masuk</Link></li>
                 <li><Link to="/register" className="hover:text-[#7C3AED] transition-colors">Daftar</Link></li>
                 <li><Link to="/my-tickets" className="hover:text-[#7C3AED] transition-colors">Pesanan Saya</Link></li>
               </ul>
