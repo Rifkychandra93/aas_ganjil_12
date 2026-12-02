@@ -48,7 +48,6 @@ export const CheckoutScreen = ({ route, navigation }: any) => {
 
       const ticketCode = res.ticketCode;
 
-      // Jika user memilih auto-verify sandbox atau simulasi pembayaran instan
       if (autoVerifySandbox && ticketCode) {
         try {
           await orderService.simulateSandboxPayment(ticketCode);
@@ -90,7 +89,6 @@ export const CheckoutScreen = ({ route, navigation }: any) => {
       />
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-        {/* Ringkasan Konser */}
         <View style={styles.card}>
           <Text style={styles.cardHeader}>Ringkasan Tiket</Text>
 
@@ -118,7 +116,6 @@ export const CheckoutScreen = ({ route, navigation }: any) => {
           </View>
         </View>
 
-        {/* Data Pemesan */}
         <View style={styles.card}>
           <Text style={styles.cardHeader}>Informasi Pembeli</Text>
 
@@ -133,7 +130,6 @@ export const CheckoutScreen = ({ route, navigation }: any) => {
           </View>
         </View>
 
-        {/* Pilihan Metode Pembayaran */}
         <View style={styles.card}>
           <Text style={styles.cardHeader}>Metode Pembayaran</Text>
 
@@ -171,7 +167,6 @@ export const CheckoutScreen = ({ route, navigation }: any) => {
             <View style={[styles.radioCircle, selectedMethod === 'QRIS' && styles.radioActive]} />
           </TouchableOpacity>
 
-          {/* Opsi Sandbox Instant Verification */}
           <TouchableOpacity
             onPress={() => setAutoVerifySandbox(!autoVerifySandbox)}
             style={styles.sandboxBox}
@@ -190,7 +185,6 @@ export const CheckoutScreen = ({ route, navigation }: any) => {
           </TouchableOpacity>
         </View>
 
-        {/* Rincian Pembayaran */}
         <View style={styles.card}>
           <Text style={styles.cardHeader}>Rincian Biaya</Text>
 
@@ -213,7 +207,6 @@ export const CheckoutScreen = ({ route, navigation }: any) => {
         </View>
       </ScrollView>
 
-      {/* Bottom Bar */}
       <View style={styles.bottomBar}>
         <View>
           <Text style={styles.bottomLabel}>Total Tagihan</Text>

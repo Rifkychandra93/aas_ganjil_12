@@ -2,12 +2,10 @@ import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 
-// IP Komputer lokal saat ini pada jaringan Wi-Fi
 export const LOCAL_DEV_IP = '192.168.1.4';
 export const PORT = '5000';
 
 export const getDefaultBaseUrl = (): string => {
-  // Otomatis deteksi IP komputer dari host Expo jika aplikasi dijalankan via Expo Go
   const hostUri = Constants.expoConfig?.hostUri || (Constants as any).manifest?.debuggerHost;
   const detectedIp = hostUri ? hostUri.split(':')[0] : LOCAL_DEV_IP;
 

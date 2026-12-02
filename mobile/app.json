@@ -23,7 +23,14 @@
     },
     "plugins": [
       "expo-status-bar",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Izinkan Concertify mengakses kamera untuk memindai QR Code dan Barcode tiket konser.",
+          "recordAudioAndroid": false
+        }
+      ]
     ]
   }
 }

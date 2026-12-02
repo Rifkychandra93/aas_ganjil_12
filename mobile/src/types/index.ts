@@ -80,3 +80,42 @@ export interface TicketOrder {
   createdAt?: string;
   items?: OrderItem[];
 }
+
+export interface GuardStats {
+  totalTicketsScanned: number;
+  totalOrdersScanned: number;
+  todayScanned: number;
+  totalEventsScanned: number;
+  totalTicketTypes: number;
+}
+
+export interface TicketTypeStat {
+  name: string;
+  count: number;
+  percentage: number;
+}
+
+export interface EventStat {
+  eventId: string;
+  title: string;
+  location: string;
+  eventDate: string;
+  totalScanned: number;
+  ticketTypes: Array<{ name: string; count: number }>;
+}
+
+export interface RecentScan {
+  ticketCode: string;
+  customerName: string;
+  eventTitle: string;
+  categoryName: string;
+  quantity: number;
+  scannedAt: string;
+}
+
+export interface GuardDashboardData {
+  stats: GuardStats;
+  ticketTypeStats: TicketTypeStat[];
+  eventStats: EventStat[];
+  recentScans: RecentScan[];
+}

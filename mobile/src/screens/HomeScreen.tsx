@@ -22,13 +22,12 @@ export const HomeScreen = ({ navigation }: any) => {
   const [events, setEvents] = useState<EventItem[]>([]);
   const [artists, setArtists] = useState<Artist[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedGenre, setSelectedGenre] = useState('Semua');
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-
-  const GENRES = ['Semua', 'Pop Rock', 'Indie', 'Pop', 'Pop Idol', 'Folk'];
+  const [errorMessage, setErrorMessage] = useState('');
 
   const loadData = useCallback(async () => {
+    setErrorMessage('');
     try {
       const [fetchedEvents, fetchedArtists] = await Promise.all([
         eventService.getEvents(),
@@ -36,8 +35,11 @@ export const HomeScreen = ({ navigation }: any) => {
       ]);
       setEvents(fetchedEvents);
       setArtists(fetchedArtists);
-    } catch (e) {
+    } catch (e: any) {
       console.warn('Gagal memuat data konser & artis:', e);
+      setEvents([]);
+      setArtists([]);
+      setErrorMessage('Gagal mengambil data dari server. Periksa koneksi backend.');
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -53,11 +55,13 @@ export const HomeScreen = ({ navigation }: any) => {
     loadData();
   };
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredEvents = events.filter((evt) => {
-    const matchesSearch =
-      evt.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      evt.location.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesSearch;
+    if (!normalizedQuery) return true;
+    const titleMatch = (evt.title || '').toLowerCase().includes(normalizedQuery);
+    const locationMatch = (evt.location || '').toLowerCase().includes(normalizedQuery);
+    const artistMatch = (evt.artist?.name || '').toLowerCase().includes(normalizedQuery);
+    return titleMatch || locationMatch || artistMatch;
   });
 
   return (
@@ -75,12 +79,11 @@ export const HomeScreen = ({ navigation }: any) => {
           />
         }
       >
-        {/* Banner Hero / Promo */}
         <View style={styles.heroBanner}>
           <View style={styles.heroGlow} />
           <View style={styles.heroBadge}>
             <Ionicons name="sparkles" size={12} color="#FDE047" />
-            <Text style={styles.heroBadgeText}>LIVE CONCERT 2026</Text>
+            <Text style={styles.heroBadgeText}>LIVE CONCERT</Text>
           </View>
           <Text style={styles.heroTitle}>Rasakan Getaran Musik Favoritmu</Text>
           <Text style={styles.heroDesc}>
@@ -88,7 +91,6 @@ export const HomeScreen = ({ navigation }: any) => {
           </Text>
         </View>
 
-        {/* Input Pencarian */}
         <View style={styles.searchWrapper}>
           <View style={styles.searchBox}>
             <Ionicons name="search-outline" size={18} color={COLORS.textMuted} />
@@ -107,56 +109,38 @@ export const HomeScreen = ({ navigation }: any) => {
           </View>
         </View>
 
-        {/* Kategori Genre Filter */}
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.genreList}
-        >
-          {GENRES.map((genre) => {
-            const isSelected = selectedGenre === genre;
-            return (
-              <TouchableOpacity
-                key={genre}
-                onPress={() => setSelectedGenre(genre)}
-                style={[styles.genrePill, isSelected && styles.genrePillActive]}
-              >
-                <Text
-                  style={[styles.genreText, isSelected && styles.genreTextActive]}
-                >
-                  {genre}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </ScrollView>
+        {artists.length > 0 && (
+          <>
+            <View style={styles.sectionHeader}>
+              <View>
+                <Text style={styles.sectionTitle}>Artis Populer</Text>
+                <Text style={styles.sectionSubtitle}>Musisi yang tampil di Concertify</Text>
+              </View>
+            </View>
 
-        {/* Section Artis Populer */}
-        <View style={styles.sectionHeader}>
-          <View>
-            <Text style={styles.sectionTitle}>Artis Populer</Text>
-            <Text style={styles.sectionSubtitle}>Musisi favorit yang sedang tur</Text>
-          </View>
-        </View>
-
-        <FlatList
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          data={artists}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={styles.artistList}
-          renderItem={({ item }) => (
-            <ArtistCard
-              artist={item}
-              onPress={() => {
-                setSearchQuery(item.name);
+            <FlatList
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              data={artists}
+              keyExtractor={(item) => item.id}
+              contentContainerStyle={styles.artistList}
+              renderItem={({ item }) => {
+                const isSelected = normalizedQuery === item.name.toLowerCase();
+                return (
+                  <ArtistCard
+                    artist={item}
+                    isSelected={isSelected}
+                    onPress={() => {
+                      setSearchQuery(isSelected ? '' : item.name);
+                    }}
+                  />
+                );
               }}
             />
-          )}
-        />
+          </>
+        )}
 
-        {/* Section Konser Mendatang */}
-        <View style={[styles.sectionHeader, { marginTop: 24 }]}>
+        <View style={[styles.sectionHeader, { marginTop: artists.length > 0 ? 24 : 8 }]}>
           <View>
             <Text style={styles.sectionTitle}>Konser Mendatang</Text>
             <Text style={styles.sectionSubtitle}>
@@ -175,12 +159,23 @@ export const HomeScreen = ({ navigation }: any) => {
               <ActivityIndicator size="large" color={COLORS.primary} />
               <Text style={styles.loadingText}>Memuat konser terbaru...</Text>
             </View>
+          ) : errorMessage ? (
+            <View style={styles.emptyBox}>
+              <Ionicons name="cloud-offline-outline" size={48} color={COLORS.danger} />
+              <Text style={styles.emptyTitle}>Koneksi Server Gagal</Text>
+              <Text style={styles.emptyDesc}>{errorMessage}</Text>
+              <TouchableOpacity onPress={onRefresh} style={styles.retryBtn}>
+                <Text style={styles.retryBtnText}>Coba Lagi</Text>
+              </TouchableOpacity>
+            </View>
           ) : filteredEvents.length === 0 ? (
             <View style={styles.emptyBox}>
               <Ionicons name="musical-notes-outline" size={48} color={COLORS.textMuted} />
               <Text style={styles.emptyTitle}>Tidak ada konser ditemukan</Text>
               <Text style={styles.emptyDesc}>
-                Coba kata kunci lain atau tarik ke bawah untuk memperbarui daftar.
+                {searchQuery
+                  ? 'Coba kata kunci lain atau hapus pencarian.'
+                  : 'Belum ada data konser di database. Tarik ke bawah untuk memperbarui.'}
               </Text>
             </View>
           ) : (
@@ -253,7 +248,7 @@ const styles = StyleSheet.create({
   },
   searchWrapper: {
     paddingHorizontal: 16,
-    marginBottom: 12,
+    marginBottom: 14,
   },
   searchBox: {
     flexDirection: 'row',
@@ -271,32 +266,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     color: COLORS.text,
-  },
-  genreList: {
-    paddingHorizontal: 16,
-    gap: 8,
-    paddingBottom: 12,
-  },
-  genrePill: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  genrePillActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
-  },
-  genreText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: COLORS.textSecondary,
-  },
-  genreTextActive: {
-    color: COLORS.white,
-    fontWeight: '700',
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -367,5 +336,17 @@ const styles = StyleSheet.create({
     color: COLORS.textMuted,
     textAlign: 'center',
     marginTop: 4,
+  },
+  retryBtn: {
+    marginTop: 14,
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: 18,
+    paddingVertical: 9,
+    borderRadius: 10,
+  },
+  retryBtnText: {
+    color: COLORS.white,
+    fontSize: 12,
+    fontWeight: '700',
   },
 });

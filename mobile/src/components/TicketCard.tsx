@@ -26,7 +26,6 @@ export const TicketCard: React.FC<TicketCardProps> = ({
 
   return (
     <View style={styles.card}>
-      {/* Bagian Atas Tiket */}
       <View style={styles.topSection}>
         <View style={styles.headerRow}>
           <View style={styles.codeContainer}>
@@ -49,14 +48,12 @@ export const TicketCard: React.FC<TicketCardProps> = ({
         </View>
       </View>
 
-      {/* Garis Perforasi Tiket Konser */}
       <View style={styles.perforationWrapper}>
         <View style={styles.notchLeft} />
         <View style={styles.dashedLine} />
         <View style={styles.notchRight} />
       </View>
 
-      {/* Bagian Bawah Tiket */}
       <View style={styles.bottomSection}>
         <View style={styles.categoryRow}>
           <View>
@@ -70,7 +67,6 @@ export const TicketCard: React.FC<TicketCardProps> = ({
           </View>
         </View>
 
-        {/* Tombol Aksi */}
         <View style={styles.actionsContainer}>
           {isPaid ? (
             <TouchableOpacity

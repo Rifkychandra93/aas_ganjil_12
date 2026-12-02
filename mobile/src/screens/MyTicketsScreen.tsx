@@ -101,7 +101,6 @@ export const MyTicketsScreen = ({ navigation }: any) => {
         }
       />
 
-      {/* Tabs Filter */}
       <View style={styles.tabsContainer}>
         <TouchableOpacity
           onPress={() => setActiveTab('semua')}
@@ -199,7 +198,6 @@ export const MyTicketsScreen = ({ navigation }: any) => {
         />
       )}
 
-      {/* MODAL E-TIKET LENGKAP DENGAN QR CODE & BARCODE */}
       <Modal
         visible={!!selectedTicket}
         transparent
@@ -229,7 +227,6 @@ export const MyTicketsScreen = ({ navigation }: any) => {
                     <StatusBadge status={selectedTicket.status} />
                   </View>
 
-                  {/* KOTAK KODE & QR/BARCODE */}
                   <View style={styles.qrContainer}>
                     <Text style={styles.qrLabel}>SCAN DI PINTU MASUK (VENUE)</Text>
                     {selectedTicket.qrCode && selectedTicket.qrCode.startsWith('data:image') ? (
@@ -247,7 +244,6 @@ export const MyTicketsScreen = ({ navigation }: any) => {
                     <Text style={styles.qrHint}>Tunjukkan kode ini kepada petugas scanner konser</Text>
                   </View>
 
-                  {/* DETAIL INFORMASI */}
                   <View style={styles.ticketDetailBox}>
                     <View style={styles.ticketDetailRow}>
                       <Text style={styles.detailTitle}>Kategori</Text>

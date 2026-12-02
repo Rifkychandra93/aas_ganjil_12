@@ -1,5 +1,4 @@
 export const COLORS = {
-  // Brand colors (sama persis dengan Web Concertify: #6D28D9, #7C3AED, #8B5CF6)
   primary: '#7C3AED',
   primaryDark: '#6D28D9',
   primaryDeep: '#4C1D95',
@@ -8,11 +7,9 @@ export const COLORS = {
   primaryLightest: '#EDE9FE',
   primaryBackground: '#F5F3FF',
 
-  // Secondary & Accents
-  accent: '#EC4899', // Pinkish concert accent
+  accent: '#EC4899',
   accentLight: '#FDF2F8',
 
-  // Neutral Colors
   white: '#FFFFFF',
   background: '#F8FAFC',
   card: '#FFFFFF',
@@ -20,14 +17,12 @@ export const COLORS = {
   borderLight: '#F1F5F9',
   divider: '#E2E8F0',
 
-  // Text Colors
   text: '#0F172A',
   textSecondary: '#475569',
   textMuted: '#94A3B8',
   textLight: '#CBD5E1',
   textWhite: '#FFFFFF',
 
-  // Status Colors (Matching Web Order status)
   success: '#10B981',
   successLight: '#ECFDF5',
   successBorder: '#A7F3D0',

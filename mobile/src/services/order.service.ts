@@ -49,7 +49,7 @@ export const orderService = {
         artistName: t.artistName || '',
         eventDate: t.eventDate,
         location: t.location || 'Indonesia Arena',
-        poster: t.poster || 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=800&auto=format&fit=crop&q=80',
+        poster: t.poster || undefined,
         categoryName: t.categoryName || 'Standard',
         qrCode: t.qrCode,
         barcode: t.barcode,

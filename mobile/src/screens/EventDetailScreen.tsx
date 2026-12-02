@@ -111,24 +111,25 @@ export const EventDetailScreen = ({ route, navigation }: any) => {
       />
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-        {/* Gambar Poster Konser */}
         <View style={styles.posterContainer}>
-          <Image
-            source={{
-              uri:
-                event.poster ||
-                event.imageUrl ||
-                'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=800&auto=format&fit=crop&q=80',
-            }}
-            style={styles.posterImage}
-          />
+          {event.poster || event.imageUrl ? (
+            <Image
+              source={{
+                uri: (event.poster || event.imageUrl) as string,
+              }}
+              style={styles.posterImage}
+            />
+          ) : (
+            <View style={styles.posterPlaceholder}>
+              <Ionicons name="musical-notes" size={56} color={COLORS.primaryMuted} />
+            </View>
+          )}
           <View style={styles.posterGradient} />
           <View style={styles.badgeOpen}>
             <Text style={styles.badgeOpenText}>TIKET TERSEDIA</Text>
           </View>
         </View>
 
-        {/* Informasi Utama */}
         <View style={styles.mainInfo}>
           <Text style={styles.title}>{event.title}</Text>
 
@@ -157,7 +158,6 @@ export const EventDetailScreen = ({ route, navigation }: any) => {
             </View>
           </View>
 
-          {/* Deskripsi */}
           <View style={styles.section}>
             <Text style={styles.sectionHeading}>Tentang Konser</Text>
             <Text style={styles.description}>
@@ -166,7 +166,6 @@ export const EventDetailScreen = ({ route, navigation }: any) => {
             </Text>
           </View>
 
-          {/* Pilihan Kategori Tiket */}
           <View style={styles.section}>
             <Text style={styles.sectionHeading}>Pilih Kategori Tiket</Text>
             <View style={styles.categoryGrid}>
@@ -227,7 +226,6 @@ export const EventDetailScreen = ({ route, navigation }: any) => {
             </View>
           </View>
 
-          {/* Pemilihan Jumlah Tiket */}
           <View style={styles.section}>
             <Text style={styles.sectionHeading}>Jumlah Tiket</Text>
             <View style={styles.quantityContainer}>
@@ -262,7 +260,6 @@ export const EventDetailScreen = ({ route, navigation }: any) => {
         </View>
       </ScrollView>
 
-      {/* Bottom Sticky Action Bar */}
       <View style={styles.bottomBar}>
         <View>
           <Text style={styles.bottomTotalLabel}>Total Pembayaran</Text>
@@ -329,6 +326,13 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     resizeMode: 'cover',
+  },
+  posterPlaceholder: {
+    width: '100%',
+    height: '100%',
+    backgroundColor: COLORS.primaryBackground,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   posterGradient: {
     position: 'absolute',

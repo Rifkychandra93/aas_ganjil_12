@@ -32,7 +32,14 @@ export const LoginScreen = ({ navigation }: any) => {
     try {
       await login(email.trim(), password);
       Alert.alert('Sukses', 'Berhasil masuk ke akun Anda.', [
-        { text: 'Lanjut', onPress: () => navigation.goBack() },
+        {
+          text: 'Lanjut',
+          onPress: () => {
+            if (navigation.canGoBack()) {
+              navigation.goBack();
+            }
+          },
+        },
       ]);
     } catch (err: any) {
       Alert.alert('Gagal Masuk', err.message || 'Periksa kembali email dan kata sandi.');
@@ -47,12 +54,10 @@ export const LoginScreen = ({ navigation }: any) => {
       style={styles.container}
     >
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        {/* Tombol Back */}
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
           <Ionicons name="close" size={24} color={COLORS.text} />
         </TouchableOpacity>
 
-        {/* Brand Header */}
         <View style={styles.brandBox}>
           <View style={styles.logoBadge}>
             <Ionicons name="ticket" size={32} color={COLORS.white} />
@@ -61,7 +66,6 @@ export const LoginScreen = ({ navigation }: any) => {
           <Text style={styles.brandSubtitle}>Masuk ke Akun Anda</Text>
         </View>
 
-        {/* Form Card */}
         <View style={styles.card}>
           <View style={styles.inputGroup}>
             <Text style={styles.inputLabel}>Alamat Email</Text>
@@ -124,7 +128,6 @@ export const LoginScreen = ({ navigation }: any) => {
           </View>
         </View>
 
-        {/* Demo Fast Account Helper */}
         <View style={styles.demoBox}>
           <Text style={styles.demoTitle}>Akun Pengujian Backend:</Text>
           <Text style={styles.demoText}>Gunakan akun pembeli atau register akun baru di sini</Text>

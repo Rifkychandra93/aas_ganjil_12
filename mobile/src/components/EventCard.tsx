@@ -10,6 +10,8 @@ interface EventCardProps {
 }
 
 export const EventCard: React.FC<EventCardProps> = ({ event, onPress }) => {
+  const posterUri = event.imageUrl || event.poster;
+
   return (
     <TouchableOpacity
       activeOpacity={0.9}
@@ -17,15 +19,16 @@ export const EventCard: React.FC<EventCardProps> = ({ event, onPress }) => {
       style={styles.card}
     >
       <View style={styles.imageContainer}>
-        <Image
-          source={{
-            uri:
-              event.imageUrl ||
-              event.poster ||
-              'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=800&auto=format&fit=crop&q=80',
-          }}
-          style={styles.image}
-        />
+        {posterUri ? (
+          <Image
+            source={{ uri: posterUri }}
+            style={styles.image}
+          />
+        ) : (
+          <View style={styles.placeholderImage}>
+            <Ionicons name="musical-notes" size={44} color={COLORS.primaryMuted} />
+          </View>
+        )}
         <View style={styles.dateBadge}>
           <Ionicons name="calendar-outline" size={12} color={COLORS.primaryDark} />
           <Text style={styles.dateText} numberOfLines={1}>
@@ -63,7 +66,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event, onPress }) => {
         <View style={styles.footerRow}>
           <View>
             <Text style={styles.priceLabel}>Mulai Dari</Text>
-            <Text style={styles.priceValue}>{event.formattedPrice || 'Rp 250.000'}</Text>
+            <Text style={styles.priceValue}>{event.formattedPrice || 'Segera Hadir'}</Text>
           </View>
 
           <TouchableOpacity onPress={onPress} style={styles.actionBtn}>
@@ -96,6 +99,13 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     resizeMode: 'cover',
+  },
+  placeholderImage: {
+    width: '100%',
+    height: '100%',
+    backgroundColor: COLORS.primaryBackground,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   dateBadge: {
     position: 'absolute',

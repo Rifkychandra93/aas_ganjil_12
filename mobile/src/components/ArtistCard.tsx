@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Image, TouchableOpacity } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SHADOWS } from '../constants/theme';
 import { Artist } from '../types';
 
@@ -24,14 +25,16 @@ export const ArtistCard: React.FC<ArtistCardProps> = ({
       ]}
     >
       <View style={[styles.imageWrapper, isSelected && styles.selectedImageWrapper]}>
-        <Image
-          source={{
-            uri:
-              artist.photo ||
-              'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&auto=format&fit=crop&q=80',
-          }}
-          style={styles.image}
-        />
+        {artist.photo ? (
+          <Image
+            source={{ uri: artist.photo }}
+            style={styles.image}
+          />
+        ) : (
+          <View style={styles.placeholderImage}>
+            <Ionicons name="person" size={28} color={COLORS.primaryMuted} />
+          </View>
+        )}
       </View>
       <Text style={styles.name} numberOfLines={1}>
         {artist.name}
@@ -71,6 +74,14 @@ const styles = StyleSheet.create({
     height: '100%',
     borderRadius: 32,
     backgroundColor: COLORS.borderLight,
+  },
+  placeholderImage: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 32,
+    backgroundColor: COLORS.primaryBackground,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   name: {
     fontSize: 12,

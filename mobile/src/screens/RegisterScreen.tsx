@@ -64,18 +64,15 @@ export const RegisterScreen = ({ navigation }: any) => {
       style={styles.container}
     >
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        {/* Tombol Back */}
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
           <Ionicons name="arrow-back" size={24} color={COLORS.text} />
         </TouchableOpacity>
 
-        {/* Brand Header */}
         <View style={styles.brandBox}>
           <Text style={styles.brandTitle}>Buat Akun Baru</Text>
           <Text style={styles.brandSubtitle}>Bergabung dengan komunitas pecinta konser Concertify</Text>
         </View>
 
-        {/* Form Card */}
         <View style={styles.card}>
           <View style={styles.inputGroup}>
             <Text style={styles.inputLabel}>Nama Lengkap</Text>

@@ -75,7 +75,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const register = async (name: string, email: string, pass: string) => {
     await authService.register(name, email, pass);
-    // Otomatis login setelah registrasi berhasil
     await login(email, pass);
   };
 

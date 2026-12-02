@@ -9,7 +9,6 @@ export const setApiBaseUrl = (newUrl: string) => {
   api.defaults.baseURL = newUrl;
 };
 
-// Inisialisasi awal membaca base URL dari storage
 AsyncStorage.getItem(STORAGE_KEYS.API_BASE_URL).then((saved) => {
   if (saved && !saved.includes('192.168.1.19')) {
     cachedBaseUrl = saved;
@@ -27,7 +26,6 @@ const api: AxiosInstance = axios.create({
 
 api.interceptors.request.use(
   async (config) => {
-    // Sinkronisasi baseURL jika ada perubahan
     if (config.baseURL !== cachedBaseUrl) {
       config.baseURL = cachedBaseUrl;
     }
